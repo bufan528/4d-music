@@ -412,7 +412,7 @@ export default function App() {
         audioMusicRef.current.setAttribute('playsinline', '');
         audioMusicRef.current.setAttribute('webkit-playsinline', '');
         audioMusicRef.current.onended = () => { setIsMusicPlaying(false); audioMusicRef.current.currentTime = 0; };
-        audioMusicRef.current.onerror = (e) => { console.error("Audio Load Error:", e, "URL:", songUrl); setErrorMsg("音频加载失败，请检查网络或稍后重试"); };
+        audioMusicRef.current.onerror = (e) => { console.error("Audio Load Error:", e, "URL:", songUrl); setErrorMsg("音频加载失败：仓库未内置演示音频，请自行准备合法音频或更换曲目（也可检查网络）"); };
         handleReset();
     }, [currentSong, config.backendUrl]);
 

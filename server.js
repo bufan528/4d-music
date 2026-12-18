@@ -223,6 +223,8 @@ const initReferenceLibrary = async () => {
             } finally {
                 if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
             }
+        } else {
+            console.warn(`[歌曲库] 未找到 ${song.filename}：仓库不包含版权音频，请自行准备合法音频放到项目根目录`);
         }
     }
     isLibraryReady = true;
@@ -363,7 +365,7 @@ app.post('/analyze', analyzeRateLimit, upload.single('file'), async (req, res) =
     const refData = referenceLibrary.get(songId);
 
     if (!refData) {
-        return res.status(500).json({ error: '参考歌曲数据未加载，请稍后重试' });
+        return res.status(500).json({ error: '参考音频未加载：仓库不包含演示歌曲音频，请将合法音频放到服务端项目根目录并重启（或修改 SONGS_METADATA 使用自己的曲目）' });
     }
 
     try {

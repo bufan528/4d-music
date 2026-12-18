@@ -13,6 +13,8 @@ processed/
 leaderboard.json
 # prestart 从根目录参考音频复制而来（与 Docker 构建行为一致），不提交
 public/*.mp3
+# 参考音频（版权原因不提交，自行准备合法音频）
+*.mp3
 
 # 构建产物
 dist/
